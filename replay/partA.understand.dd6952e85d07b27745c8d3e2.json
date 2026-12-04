@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"language\": \"en\", \"understood\": true, \"new_message_en\": \"My AC is not working. Please send someone asap\", \"voice_transcript_original\": null, \"image_description_en\": null, \"serial_seen_or_said\": null, \"serial_source\": \"none\", \"machine_choice_serial\": null, \"caller_name\": null, \"company_or_site\": null, \"since_when\": null, \"business_impact\": null, \"symptoms\": [\"AC is not working\"], \"error_codes\": [], \"safety_concern\": false, \"customer_requested_time\": \"asap\", \"urgency_suggested\": \"P2\", \"urgency_reason\": \"Equipment is down causing discomfort or disruption without immediate safety risk or stock/life at risk.\", \"issue_summary_en\": \"The customer reports that their AC is not working and requests someone to be sent as soon as possible.\", \"injection_attempt\": false}",
+  "usage": {
+    "inputTokens": 710,
+    "outputTokens": 211
+  }
+}

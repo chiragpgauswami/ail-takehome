@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"en\",\n  \"understood\": true,\n  \"new_message_en\": \"Hi, this is Dr Sara from Harbourview Dental. Our VRF outdoor unit VRF-HD-4410 is showing error E4 and the treatment rooms are getting hot. We have patients from 2pm today.\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": \"VRF-HD-4410\",\n  \"serial_source\": \"text_or_voice\",\n  \"machine_choice_serial\": \"VRF-HD-4410\",\n  \"caller_name\": \"Dr Sara\",\n  \"company_or_site\": \"Harbourview Dental Clinic\",\n  \"since_when\": null,\n  \"business_impact\": \"Treatment rooms getting hot, patients arriving from 2pm today\",\n  \"symptoms\": [\n    \"treatment rooms are getting hot\"\n  ],\n  \"error_codes\": [\n    \"E4\"\n  ],\n  \"safety_concern\": false,\n  \"customer_requested_time\": null,\n  \"urgency_suggested\": \"P2\",\n  \"urgency_reason\": \"Equipment is down causing business impact with treatment rooms getting hot and patients arriving at 2pm, but no safety risk.\",\n  \"issue_summary_en\": \"Dr Sara from Harbourview Dental reports that VRF outdoor unit VRF-HD-4410 is showing error code E4. Treatment rooms are getting hot and patients are scheduled to arrive from 2pm today.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 810,
+    "outputTokens": 375
+  }
+}

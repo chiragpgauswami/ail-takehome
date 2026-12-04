@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"धन्यवाद। कृपया बताएं यह कौन सी मशीन है (इसका सीरियल नंबर, नेमप्लेट की फोटो, या यह कहाँ लगी है)?\",\n  \"reply_en\": \"Thank you. Please tell us which machine it is (the serial number, a photo of the nameplate, or where it is installed)?\"\n}",
+  "usage": {
+    "inputTokens": 321,
+    "outputTokens": 74
+  }
+}

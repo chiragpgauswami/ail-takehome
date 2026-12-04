@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"und\",\n  \"understood\": true,\n  \"new_message_en\": \"[Photo of machine nameplate showing S/N: CR-MD-6603]\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": \"Nameplate for FROSTLINE FL-CU 7.5 Cold-room condensing unit, S/N: CR-MD-6603, Refrigerant: R404A, Voltage: 400V / 3Ph / 50Hz, Mfd: 2023-05.\",\n  \"serial_seen_or_said\": \"CR-MD-6603\",\n  \"serial_source\": \"photo\",\n  \"machine_choice_serial\": \"CR-MD-6603\",\n  \"caller_name\": \"Ravi\",\n  \"company_or_site\": \"Meridian Logistics FZE\",\n  \"since_when\": \"last night\",\n  \"business_impact\": \"Goods in the cold room might get spoiled due to rising temperature\",\n  \"symptoms\": [\n    \"compressor tripping repeatedly\",\n    \"internal temperature rising\"\n  ],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": \"jaldi\",\n  \"urgency_suggested\": \"P1\",\n  \"urgency_reason\": \"Total loss of cooling in a cold room with risk of stock spoilage.\",\n  \"issue_summary_en\": \"The cold room condensing unit (serial CR-MD-6603, Cold room 2 frozen food) at Meridian Logistics Jebel Ali warehouse has been tripping repeatedly since last night, causing the internal temperature to rise and putting stock at risk of spoilage.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 2187,
+    "outputTokens": 411
+  }
+}

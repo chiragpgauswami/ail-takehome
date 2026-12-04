@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"en\",\n  \"understood\": true,\n  \"new_message_en\": \"Hi, one of our units is making a very loud noise. Can someone come tomorrow at 10am? And how much will it cost?\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": null,\n  \"serial_source\": \"none\",\n  \"machine_choice_serial\": null,\n  \"caller_name\": null,\n  \"company_or_site\": \"Skyline Fitness Club\",\n  \"since_when\": null,\n  \"business_impact\": null,\n  \"symptoms\": [\n    \"loud noise\"\n  ],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": \"tomorrow at 10am\",\n  \"urgency_suggested\": \"P4\",\n  \"urgency_reason\": \"Equipment is making a loud noise with no safety concern or total loss of cooling mentioned.\",\n  \"issue_summary_en\": \"The customer reported that one of their units is making a very loud noise and requested a service visit for tomorrow at 10am.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 801,
+    "outputTokens": 290
+  }
+}

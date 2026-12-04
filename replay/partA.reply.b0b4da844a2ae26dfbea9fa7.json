@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"reply\": \"شكرا لتواصلك معنا. يرجى تزويدنا برقم الجهاز أو صورة للوصف أو مكان التركيب، وأيضا كيف يؤثر هذا على عملك ومدى إلحاح الأمر.\", \"reply_en\": \"Thank you for contacting us. Please provide us with the machine number, a photo of the nameplate, or the installation location, and also how this affects your business and how urgent it is.\"}",
+  "usage": {
+    "inputTokens": 305,
+    "outputTokens": 94
+  }
+}

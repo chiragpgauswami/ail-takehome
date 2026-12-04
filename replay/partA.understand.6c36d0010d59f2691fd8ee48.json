@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"ur\",\n  \"understood\": true,\n  \"new_message_en\": \"Our air compressor has shut down and there is an alarm on the screen. Production is stopped. Can you send an engineer by 3 PM today?\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": null,\n  \"serial_source\": \"none\",\n  \"machine_choice_serial\": null,\n  \"caller_name\": null,\n  \"company_or_site\": \"Lotus Textile Factory\",\n  \"since_when\": null,\n  \"business_impact\": \"Production is stopped\",\n  \"symptoms\": [\n    \"Air compressor shut down\",\n    \"Alarm on screen\"\n  ],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": \"آج دوپہر تین بجے تک\",\n  \"urgency_suggested\": \"P2\",\n  \"urgency_reason\": \"Equipment is down causing business impact (production stopped) with no safety risk.\",\n  \"issue_summary_en\": \"The air compressor has shut down with an alarm on the screen, causing production to stop. The customer is requesting an engineer visit by 3 PM today.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 858,
+    "outputTokens": 306
+  }
+}

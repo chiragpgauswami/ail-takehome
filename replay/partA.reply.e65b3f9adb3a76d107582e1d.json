@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"Your request has been logged and our service team will contact you to confirm the details. Also, your preferred time has been passed on to our dispatcher, who will confirm it with you.\",\n  \"reply_en\": \"Your request has been logged and our service team will contact you to confirm the details. Also, your preferred time has been passed on to our dispatcher, who will confirm it with you.\"\n}",
+  "usage": {
+    "inputTokens": 280,
+    "outputTokens": 91
+  }
+}

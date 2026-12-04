@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"شکریہ۔ براہ کرم بتائیں کہ یہ کون سا یونٹ ہے، اس کا سیریل نمبر یا نیم پلیٹ کی تصویر بھیج دیں، یا یہ کہاں نصب ہے؟\",\n  \"reply_en\": \"Thank you. Please let us know which unit it is, send its serial number or a photo of the nameplate, or where it is installed.\"\n}",
+  "usage": {
+    "inputTokens": 324,
+    "outputTokens": 85
+  }
+}

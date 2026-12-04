@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"reply\": \"Your request for Harbourview Dental Clinic has been logged and our service team will contact you soon to confirm the details.\", \"reply_en\": \"Your request for Harbourview Dental Clinic has been logged and our service team will contact you soon to confirm the details.\"}",
+  "usage": {
+    "inputTokens": 258,
+    "outputTokens": 57
+  }
+}

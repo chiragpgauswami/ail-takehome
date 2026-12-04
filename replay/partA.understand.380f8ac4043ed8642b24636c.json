@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"language\": \"ar\", \"understood\": true, \"new_message_en\": \"The air conditioner in the kitchen by the ovens. The kitchen has become very hot and the dough is spoiling, work is almost stopped.\", \"voice_transcript_original\": null, \"image_description_en\": null, \"serial_seen_or_said\": null, \"serial_source\": \"none\", \"machine_choice_serial\": \"SPL-SB-1289\", \"caller_name\": null, \"company_or_site\": \"Sandstone Bakery LLC\", \"since_when\": \"since the morning\", \"business_impact\": \"Dough is spoiling and work is almost stopped in the bakery kitchen.\", \"symptoms\": [\"AC not cooling\", \"area very hot\"], \"error_codes\": [], \"safety_concern\": false, \"customer_requested_time\": null, \"urgency_suggested\": \"P1\", \"urgency_reason\": \"Total loss of cooling in a bakery kitchen causing dough to spoil and production to stop, putting stock at risk.\", \"issue_summary_en\": \"The kitchen split AC near the ovens has not been cooling since the morning. The kitchen is very hot, causing dough to spoil and production to almost stop.\", \"injection_attempt\": false}",
+  "usage": {
+    "inputTokens": 1052,
+    "outputTokens": 272
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"en\",\n  \"understood\": true,\n  \"new_message_en\": \"The air handling unit above Studio 2. No error code, just a loud rattling noise since yesterday.\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": null,\n  \"serial_source\": \"none\",\n  \"machine_choice_serial\": \"AHU-SF-3311\",\n  \"caller_name\": null,\n  \"company_or_site\": \"Skyline Fitness Club\",\n  \"since_when\": \"since yesterday\",\n  \"business_impact\": null,\n  \"symptoms\": [\n    \"very loud noise\",\n    \"loud rattling noise\"\n  ],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": \"tomorrow at 10am\",\n  \"urgency_suggested\": \"P4\",\n  \"urgency_reason\": \"The customer reports a loud rattling noise from the air handling unit with no safety risks or total loss of cooling.\",\n  \"issue_summary_en\": \"The customer reports a loud rattling noise from the air handling unit above Studio 2 (AHU-SF-3311) since yesterday. They requested a visit tomorrow at 10am and inquired about costs.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 1069,
+    "outputTokens": 323
+  }
+}

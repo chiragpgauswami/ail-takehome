@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"Your request has been logged. Since this number is not on our records, our team will call back to confirm the details before anything is arranged, and your preferred time has been passed on to the dispatcher who will confirm.\",\n  \"reply_en\": \"Your request has been logged. Since this number is not on our records, our team will call back to confirm the details before anything is arranged, and your preferred time has been passed on to the dispatcher who will confirm.\"\n}",
+  "usage": {
+    "inputTokens": 288,
+    "outputTokens": 106
+  }
+}

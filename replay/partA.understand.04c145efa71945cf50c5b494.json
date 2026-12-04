@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"und\",\n  \"understood\": false,\n  \"new_message_en\": \"Audio message with no recognizable words, noise or silence.\",\n  \"voice_transcript_original\": \"\",\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": null,\n  \"serial_source\": \"none\",\n  \"machine_choice_serial\": null,\n  \"caller_name\": null,\n  \"company_or_site\": null,\n  \"since_when\": null,\n  \"business_impact\": null,\n  \"symptoms\": [],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": null,\n  \"urgency_suggested\": \"P3\",\n  \"urgency_reason\": \"The problem is not understood yet from the empty or unintelligible voice note.\",\n  \"issue_summary_en\": \"The customer sent an unintelligible voice note and the issue cannot be assessed yet.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 837,
+    "outputTokens": 240
+  }
+}

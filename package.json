@@ -1,0 +1,24 @@
+{
+  "name": "ail-takehome",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WhatsApp service-ticket assistant (Part A) and BTU-meter morning triage (Part B).",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "web": "node --env-file-if-exists=.env src/partA/server.ts",
+    "scenarios": "node --env-file-if-exists=.env src/partA/run-scenarios.ts",
+    "dispatcher": "node --env-file-if-exists=.env src/partA/dispatcher-cli.ts",
+    "triage": "node --env-file-if-exists=.env src/partB/run.ts",
+    "review": "node --env-file-if-exists=.env src/partB/review-cli.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
+  }
+}

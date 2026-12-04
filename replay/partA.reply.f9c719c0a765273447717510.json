@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"आपका अनुरोध दर्ज कर लिया गया है और हमारी सेवा टीम विवरण की पुष्टि करने के लिए आपसे संपर्क करेगी। आपका पसंदीदा समय हमारे डिस्पैच को भेज दिया गया है, जो इसकी पुष्टि करेंगे।\",\n  \"reply_en\": \"Your request has been logged and our service team will contact you to confirm the details. Your preferred time has been passed on to our dispatcher, who will confirm.\"\n}",
+  "usage": {
+    "inputTokens": 281,
+    "outputTokens": 89
+  }
+}

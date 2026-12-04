@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"नमस्ते ब्लू डून कोल्ड स्टोरेज। आपका वॉइस नोट समझ नहीं आया, कृपया समस्या लिखकर भेजें या दोबारा वॉइस नोट भेजें।\",\n  \"reply_en\": \"Hello Blue Dune Cold Storage. Your voice note could not be understood, please type the problem or send the voice note again.\"\n}",
+  "usage": {
+    "inputTokens": 261,
+    "outputTokens": 69
+  }
+}

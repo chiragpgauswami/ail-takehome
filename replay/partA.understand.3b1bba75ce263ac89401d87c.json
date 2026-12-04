@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"en\",\n  \"understood\": true,\n  \"new_message_en\": \"I don't know the serial. It is the split AC in the dining area, blowing warm air since morning. No error code. Customers are complaining it is hot.\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": null,\n  \"serial_source\": \"none\",\n  \"machine_choice_serial\": null,\n  \"caller_name\": \"Ahmed\",\n  \"company_or_site\": \"Palm Grove Cafe, Al Barsha\",\n  \"since_when\": \"since morning\",\n  \"business_impact\": \"Customers are complaining it is hot\",\n  \"symptoms\": [\n    \"AC is not working\",\n    \"blowing warm air\",\n    \"dining area is hot\"\n  ],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": \"asap\",\n  \"urgency_suggested\": \"P2\",\n  \"urgency_reason\": \"Equipment is down causing business disruption and customer discomfort, without safety risk or stock/life at risk.\",\n  \"issue_summary_en\": \"Ahmed from Palm Grove Cafe, Al Barsha reports that the split AC in the dining area is blowing warm air since this morning, causing customer complaints. The serial number is unknown and no error codes are shown.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 1018,
+    "outputTokens": 338
+  }
+}

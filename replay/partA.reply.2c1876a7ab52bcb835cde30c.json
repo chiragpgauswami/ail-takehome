@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"For your safety, please only if it is safe to do so, switch the equipment off at the isolator, keep people away, and call our emergency line +971 4 000 0000. This has been passed to the team as an emergency. Your preferred time has also been passed on to the dispatcher, who will confirm.\",\n  \"reply_en\": \"For your safety, please only if it is safe to do so, switch the equipment off at the isolator, keep people away, and call our emergency line +971 4 000 0000. This has been passed to the team as an emergency. Your preferred time has also been passed on to the dispatcher, who will confirm.\"\n}",
+  "usage": {
+    "inputTokens": 348,
+    "outputTokens": 167
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"reply\": \"Thank you. Could you please let us know which machine it is (the serial number, a photo of the nameplate, or where it is installed) and how this affects your business (how urgent it is)?\", \"reply_en\": \"Thank you. Could you please let us know which machine it is (the serial number, a photo of the nameplate, or where it is installed) and how this affects your business (how urgent it is)?\"}",
+  "usage": {
+    "inputTokens": 311,
+    "outputTokens": 99
+  }
+}

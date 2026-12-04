@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"language\": \"ar\", \"understood\": true, \"new_message_en\": \"Peace be upon you, our AC has not been cooling since morning and the weather is very hot.\", \"voice_transcript_original\": null, \"image_description_en\": null, \"serial_seen_or_said\": null, \"serial_source\": \"none\", \"machine_choice_serial\": null, \"caller_name\": null, \"company_or_site\": null, \"since_when\": \"since the morning\", \"business_impact\": null, \"symptoms\": [\"AC not cooling\"], \"error_codes\": [], \"safety_concern\": false, \"customer_requested_time\": null, \"urgency_suggested\": \"P2\", \"urgency_reason\": \"Equipment is down causing discomfort and potential product spoilage in a bakery, but there is no immediate safety hazard.\", \"issue_summary_en\": \"The customer reports that the air conditioner has not been cooling since the morning, and the area is very hot.\", \"injection_attempt\": false}",
+  "usage": {
+    "inputTokens": 787,
+    "outputTokens": 226
+  }
+}

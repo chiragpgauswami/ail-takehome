@@ -1,0 +1,23 @@
+# Part B design note: two next features (one page)
+
+## (a) AI estimates instead of holding the bill
+
+**Data flow.** When tonight's triage marks a reading as untrusted (High severity, or a group with `bill_held` / `lost_revenue`), an estimate job runs for that unit and billing period. Inputs: (1) the unit's own history of nightly kWh for at least 60 days of trusted nights; (2) 5-10 similar neighbouring units (same building, unit type, similar floor area and orientation, ideally the same riser) that were trusted on the same nights; (3) daily weather (dry-bulb temperature and humidity, or cooling degree-days) for those nights; (4) occupancy signals if we have them (vacancy flag, move-in/out dates).
+
+**Where AI helps, where it does not.** The estimate itself is a small, explainable model, not an LLM: kWh per night ≈ unit baseline × weather factor, fitted per unit on its trusted history, with a neighbour ratio as a cross-check. The method is chosen by rule: own history if 30+ trusted nights, otherwise neighbours, otherwise the building average. An LLM only writes the plain-English explanation for the resident and the billing team, from the stored numbers (same fact check as the work orders). Water volume, if the volume register is trusted (for example E1 or T2 faults), gives a third, physical estimate (m3 × 1.163 × typical ΔT).
+
+**Making it defensible.** For every estimate we store: the meter and the nights replaced, the reason (flag ids), the method and version, every input value with its source, the result with a range (for example the 10th to 90th percentile), who approved it and when. The resident sees one line on the bill ("Estimated: your meter could not be read correctly from 21 to 26 Nov. We used your usual use on nights with similar weather: 31 kWh/night") and can request the detail. **Approval:** estimates within the range of the unit's normal use and under a set amount are approved in batch by the billing lead; larger ones, or any for a unit that has disputed before, are approved one by one. **When the real reading arrives** (meter fixed, total read again): compare the actual consumption over the estimated period with the estimate; issue a credit or a catch-up charge automatically if the difference is under a threshold, otherwise send it for review; record the error to track how good the estimates are.
+
+**Questions for the business first:** What does the residential contract and the regulator allow (how many estimated periods in a row, required wording)? What is the dispute rate and the cost of a dispute today? Who signs off estimates now, and what is the threshold? Do we have occupancy or vacancy data?
+
+## (b) Monthly energy-efficiency report per building
+
+**Data needed.** Nightly (better: hourly) supply and return temperatures, flow and kWh per unit; the building's total flow and ΔT at the plant or building heat exchanger; pump power and chiller kW/TR from the plant BMS; weather; the design ΔT for the building; plant energy price per kWh or per TR-hour (chiller + pump energy), not the resident tariff.
+
+**What the report computes (code).** Building ΔT by day against design; the share of flow that comes from "low-ΔT" units (F2 flags, units with flow but ΔT under 1 °C, units flowing while vacant); a ranked list of those units with how many nights and how much water; and an estimated saving: extra pumped water × pump energy per m3, plus the chiller penalty from low return temperature using the plant's own measured kW/TR at different ΔT. All the numbers come from code and measured plant data, with a range.
+
+**Where AI helps.** Writing the summary per building in plain language for the facilities manager; suggesting the likely fix per unit from patterns (valve stuck open, actuator failed, bypass left open, thermostat set too low) with a confidence; turning the ranked list into site-team work orders. The same fact check applies: no unit, number or saving that is not in the computed facts.
+
+**Avoiding overclaiming.** Show savings as a range with the method, not one number. Only claim savings we can measure: after a fix, compare the building ΔT and pump energy before and after (normalised for weather), and report "measured" vs "estimated" separately in the next month's report. Never count the same saving twice across months. Label low-confidence causes as "to check on site".
+
+**Questions for the business first:** Do we get plant data (BMS or SCADA: pump kW, chiller kW, building flow and ΔT), and how often? Who pays for the wasted plant energy: CHS, the building owner or the residents? Is there a design ΔT per building? Who acts on the report (facilities manager, our site team), and is fixing valves in apartments within the contract?

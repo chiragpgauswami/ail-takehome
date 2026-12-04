@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"تم تسجيل طلبكم وسيقوم فريق الصيانة بالتواصل معكم لتأكيد التفاصيل.\",\n  \"reply_en\": \"Your request has been logged and the maintenance team will contact you to confirm the details.\"\n}",
+  "usage": {
+    "inputTokens": 257,
+    "outputTokens": 53
+  }
+}

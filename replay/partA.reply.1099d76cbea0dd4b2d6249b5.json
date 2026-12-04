@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"Thank you. Could you please provide the machine serial number, or a photo of its nameplate, and let us know how this affects your business (how urgent it is)?\",\n  \"reply_en\": \"Thank you. Could you please provide the machine serial number, or a photo of its nameplate, and let us know how this affects your business (how urgent it is)?\"\n}",
+  "usage": {
+    "inputTokens": 267,
+    "outputTokens": 89
+  }
+}

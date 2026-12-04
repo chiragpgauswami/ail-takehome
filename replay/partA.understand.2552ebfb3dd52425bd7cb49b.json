@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"und\",\n  \"understood\": true,\n  \"new_message_en\": \"[Photo of air compressor controller showing S/N SC-LT-51231, ALARM A12 : HIGH DISCHARGE TEMP, Discharge temp 118 C, Load 0%, STATUS: TRIPPED]\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": \"Controller screen of an Airforge SC55 compressor showing serial number SC-LT-51231, Alarm A12 High Discharge Temp, discharge temperature of 118 C, 0% load, and status Tripped.\",\n  \"serial_seen_or_said\": \"SC-LT-51231\",\n  \"serial_source\": \"photo\",\n  \"machine_choice_serial\": \"SC-LT-51231\",\n  \"caller_name\": null,\n  \"company_or_site\": \"Lotus Textile Factory\",\n  \"since_when\": null,\n  \"business_impact\": \"Production is stopped\",\n  \"symptoms\": [\n    \"Air compressor shut down\",\n    \"Alarm on screen\",\n    \"High discharge temperature (118 C)\",\n    \"Tripped status\"\n  ],\n  \"error_codes\": [\n    \"A12 HIGH DISCHARGE TEMP\"\n  ],\n  \"safety_concern\": false,\n  \"customer_requested_time\": \"آج دوپہر تین بجے تک\",\n  \"urgency_suggested\": \"P2\",\n  \"urgency_reason\": \"Equipment is down causing business impact (production stopped) with no safety risk.\",\n  \"issue_summary_en\": \"The 55kW screw air compressor (serial SC-LT-51231) in bay 2 has tripped due to Alarm A12 High Discharge Temp (118 C), causing production to stop. The customer requested an engineer visit by 3 PM today.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 2176,
+    "outputTokens": 451
+  }
+}

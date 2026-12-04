@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"reply\": \"Thank you. Could you please share your name, your company name, and the site location?\", \"reply_en\": \"Thank you. Could you please share your name, your company name, and the site location?\"}",
+  "usage": {
+    "inputTokens": 253,
+    "outputTokens": 49
+  }
+}

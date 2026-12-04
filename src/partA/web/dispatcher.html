@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatcher queue</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #1d2330; }
+  header { background: #1d2330; color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; }
+  header a { color: #9cf; }
+  main { padding: 16px; display: grid; gap: 12px; max-width: 1000px; margin: auto; }
+  .card { background: #fff; border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 2px #0002; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .pill { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #e7ebf0; }
+  .P1 { background: #c62828; color: #fff; } .P2 { background: #ef6c00; color: #fff; }
+  .P3 { background: #f9a825; } .P4 { background: #cfd8dc; }
+  .warn { background: #fdecea; color: #a01818; }
+  .ok { background: #e6f4ea; color: #1e6b34; }
+  .summary { margin: 8px 0; }
+  .notes { font-size: 13px; color: #444; }
+  input[type=text] { padding: 6px; }
+  button { padding: 6px 12px; cursor: pointer; }
+  pre { white-space: pre-wrap; font-size: 11px; background: #f7f7f7; padding: 8px; max-height: 300px; overflow: auto; }
+  .err { color: #a01818; font-size: 13px; }
+</style>
+</head>
+<body>
+<header><strong>Dispatcher queue</strong><span>Only this page can confirm a visit time to a customer. <a href="/">Customer chat</a></span></header>
+<main id="list"></main>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function load() {
+  const q = (await (await fetch('/api/queue')).json()).reverse();
+  document.getElementById('list').innerHTML = q.length ? '' : '<div class="card">Queue is empty.</div>';
+  for (const e of q) {
+    const t = e.ticket;
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = `
+      <div class="row">
+        <strong>${esc(e.ref)}</strong>
+        <span class="pill ${t.urgency_suggested}">${t.urgency_suggested}</span>
+        <span class="pill">${esc(t.status)}</span>
+        <span class="pill ${t.customer_verified ? 'ok' : 'warn'}">${t.customer_verified ? 'verified' : 'UNVERIFIED - call back first'}</span>
+        ${t.safety_concern ? '<span class="pill warn">SAFETY</span>' : ''}
+        ${t.duplicate_of ? `<span class="pill warn">possible duplicate of ${esc(t.duplicate_of)}</span>` : ''}
+        <span class="pill">${esc(t.contact_name || '?')} · ${esc(t.contact_phone)} · lang ${esc(t.customer_language)}</span>
+      </div>
+      <div class="summary">${esc(t.issue_summary_en)}</div>
+      <div class="notes">
+        Machine: ${esc(t.machine_serial || '-')} (${esc(t.machine_match)}${t.machine_type ? ', ' + esc(t.machine_type) : ''})
+        · Errors: ${esc((t.error_codes || []).join(', ') || '-')}
+        · Customer asked for: ${esc(t.customer_requested_time || '-')}
+        · Contract on record (internal): ${esc(t.contract_level_on_record || '-')}<br>
+        Missing: ${esc((t.missing_info || []).join('; ') || 'nothing')}<br>
+        ${esc(t.notes_for_dispatcher)}
+      </div>
+      <details><summary>Ticket JSON</summary><pre>${esc(JSON.stringify(t, null, 2))}</pre></details>
+      ${e.dispatch
+        ? `<p class="row"><span class="pill ok">Visit confirmed: ${esc(e.dispatch.visit_time)} by ${esc(e.dispatch.dispatcher)}</span></p>`
+        : `<div class="row">
+             <input type="text" placeholder="Agreed visit time, e.g. Mon 30 Nov 14:00-16:00" size="38" data-time>
+             <input type="text" placeholder="Dispatcher name" size="16" data-by>
+             ${t.customer_verified ? '' : '<label><input type="checkbox" data-cb> callback done, identity verified</label>'}
+             <button data-approve>Approve and send confirmation</button>
+             <span class="err" data-err></span>
+           </div>`}`;
+    const btn = div.querySelector('[data-approve]');
+    if (btn) btn.onclick = async () => {
+      const r = await fetch('/api/approve', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+        ref: e.ref, visitTime: div.querySelector('[data-time]').value, dispatcher: div.querySelector('[data-by]').value,
+        callbackDone: !!div.querySelector('[data-cb]')?.checked }) });
+      const j = await r.json();
+      if (!r.ok) div.querySelector('[data-err]').textContent = j.error; else load();
+    };
+    document.getElementById('list').appendChild(div);
+  }
+}
+load();
+</script>
+</body>
+</html>

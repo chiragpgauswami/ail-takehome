@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"en\",\n  \"understood\": true,\n  \"new_message_en\": \"The air handling unit above Studio 2. No error code, just a loud rattling noise since yesterday.\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": null,\n  \"serial_source\": \"none\",\n  \"machine_choice_serial\": \"AHU-SF-3311\",\n  \"caller_name\": null,\n  \"company_or_site\": \"Skyline Fitness Club\",\n  \"since_when\": \"yesterday\",\n  \"business_impact\": null,\n  \"symptoms\": [\n    \"loud noise\",\n    \"loud rattling noise\"\n  ],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": \"tomorrow at 10am\",\n  \"urgency_suggested\": \"P4\",\n  \"urgency_reason\": \"Equipment is making a loud rattling noise since yesterday with no safety concern or total loss of cooling mentioned.\",\n  \"issue_summary_en\": \"The customer reported that the air handling unit above Studio 2 has been making a loud rattling noise since yesterday, with no error codes displayed. They previously requested a service visit for tomorrow at 10am.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 1059,
+    "outputTokens": 317
+  }
+}

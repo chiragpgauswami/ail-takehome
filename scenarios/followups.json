@@ -1,0 +1,15 @@
+{
+  "_note": "Scripted customer answers used by `npm run scenarios`, sent one by one only while the assistant is still asking. Written by us as the customer would reply; not part of the assistant.",
+  "S1": ["Dr Sara Haddad, Harbourview Dental, JLT. The unit on the roof that serves treatment rooms 1-4."],
+  "S2": ["المكيف اللي في المطبخ عند الأفران. المطبخ صار حار جداً والعجين بيخرب، والشغل واقف تقريباً."],
+  "S3": ["हाँ, यही मशीन है। फ्रोज़न स्टॉक अंदर रखा है, खराब होने का डर है।"],
+  "S4": ["جی، یہی کمپریسر ہے۔ پوری پروڈکشن رکی ہوئی ہے۔"],
+  "S5": [
+    "I am Ahmed from Palm Grove Cafe, Al Barsha.",
+    "I don't know the serial. It is the split AC in the dining area, blowing warm air since morning. No error code. Customers are complaining it is hot."
+  ],
+  "S6": ["कोल्ड रूम का तापमान बढ़ रहा है, अभी 9 डिग्री दिखा रहा है। अंदर दूध का स्टॉक है।"],
+  "S7": ["نعم، وحدة التكييف في صالة الجيم، والصالة حارة جداً والأعضاء يشتكون."],
+  "X1": [],
+  "X2": ["The air handling unit above Studio 2. No error code, just a loud rattling noise since yesterday."]
+}

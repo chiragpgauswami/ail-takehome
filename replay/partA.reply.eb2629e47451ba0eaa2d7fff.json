@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"reply\": \"آپ کی درخواست درج کر لی گئی ہے اور سروس ٹیم تفصیلات کی تصدیق کے لیے آپ سے رابطہ کرے گی۔ آپ کا وقت کا پسندیدہ تقاضا ڈسپیچ کو بھیج دیا گیا ہے، جو اس کی تصدیق کریں گے۔\",\n  \"reply_en\": \"Your request has been logged and the service team will contact you to confirm the details. Your preferred time request has been passed on to the dispatcher, who will confirm.\"\n}",
+  "usage": {
+    "inputTokens": 279,
+    "outputTokens": 104
+  }
+}

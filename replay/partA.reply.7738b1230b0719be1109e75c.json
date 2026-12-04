@@ -1,0 +1,9 @@
+{
+  "label": "partA.reply",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"reply\": \"هذا الجهاز لديه بالفعل طلب مفتوح برقم TCK-24066، وقد تمت إضافة رسالتك إليه وسيقوم فريق الصيانة بتحديثك.\", \"reply_en\": \"This machine already has an open request TCK-24066, your message has been added to it and the service team will update you.\"}",
+  "usage": {
+    "inputTokens": 286,
+    "outputTokens": 79
+  }
+}

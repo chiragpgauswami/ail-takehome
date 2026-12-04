@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"ar\",\n  \"understood\": true,\n  \"new_message_en\": \"Peace be upon you. I am from Skyline Fitness Club. The AC unit in the exercise hall is making a loud noise and stops cooling every few minutes. Please help.\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": null,\n  \"serial_source\": \"none\",\n  \"machine_choice_serial\": \"PAC-SF-3310\",\n  \"caller_name\": null,\n  \"company_or_site\": \"Skyline Fitness Club\",\n  \"since_when\": null,\n  \"business_impact\": \"Gym floor cooling stops every few minutes causing discomfort\",\n  \"symptoms\": [\n    \"loud noise from AC unit\",\n    \"stops cooling every few minutes\"\n  ],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": null,\n  \"urgency_suggested\": \"P2\",\n  \"urgency_reason\": \"Equipment down with intermittent cooling and noise on the gym floor causing discomfort, though no safety risk or stock loss.\",\n  \"issue_summary_en\": \"The packaged AC unit on the gym floor (PAC-SF-3310) is making a loud noise and stopping cooling every few minutes.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 1191,
+    "outputTokens": 325
+  }
+}

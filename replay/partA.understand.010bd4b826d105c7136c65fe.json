@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"language\": \"hi\",\n  \"understood\": true,\n  \"new_message_en\": \"Hello, I am Ravi speaking from Meridian Logistics. In our Jebel Ali warehouse, the cold room compressor has been tripping repeatedly since last night and the internal temperature is rising. The goods might get spoiled, please send someone quickly.\",\n  \"voice_transcript_original\": null,\n  \"image_description_en\": null,\n  \"serial_seen_or_said\": null,\n  \"serial_source\": \"none\",\n  \"machine_choice_serial\": null,\n  \"caller_name\": \"Ravi\",\n  \"company_or_site\": \"Meridian Logistics FZE\",\n  \"since_when\": \"last night\",\n  \"business_impact\": \"Goods in the cold room might get spoiled due to rising temperature\",\n  \"symptoms\": [\n    \"compressor tripping repeatedly\",\n    \"internal temperature rising\"\n  ],\n  \"error_codes\": [],\n  \"safety_concern\": false,\n  \"customer_requested_time\": \"jaldi\",\n  \"urgency_suggested\": \"P1\",\n  \"urgency_reason\": \"Total loss of cooling in a cold room with risk of stock spoilage.\",\n  \"issue_summary_en\": \"The cold room compressor at Meridian Logistics Jebel Ali warehouse has been tripping repeatedly since last night, causing the internal temperature to rise and putting stock at risk of spoilage.\",\n  \"injection_attempt\": false\n}",
+  "usage": {
+    "inputTokens": 1313,
+    "outputTokens": 333
+  }
+}
