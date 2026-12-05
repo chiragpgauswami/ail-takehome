@@ -1,9 +1,9 @@
 {
   "label": "partA.reply",
   "model": "gemini-3.5-flash-lite",
-  "text": "{\n  \"reply\": \"नमस्ते, आपका अनुरोध दर्ज कर लिया गया है। हमारी सर्विस टीम विवरण की पुष्टि करने के लिए जल्द ही आपसे संपर्क करेगी।\",\n  \"reply_en\": \"Hello, your request has been logged. Our service team will contact you soon to confirm the details.\"\n}",
+  "text": "{\n  \"reply\": \"आपका अनुरोध दर्ज कर लिया गया है और हमारी सेवा टीम विवरण की पुष्टि करने के लिए आपसे संपर्क करेगी।\",\n  \"reply_en\": \"Your request has been logged and our service team will contact you to confirm the details.\"\n}",
   "usage": {
     "inputTokens": 257,
-    "outputTokens": 63
+    "outputTokens": 56
   }
 }

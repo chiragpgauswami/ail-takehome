@@ -12,7 +12,7 @@ The 7 visible scenarios, our 2 extra guardrail scenarios and Part B replay exact
 npm install
 cp .env.example .env          # optional: add GEMINI_API_KEY for live AI; leave empty for replay mode
 npm run scenarios             # Part A: runs all 7 scenarios, tickets go to the dispatcher queue
-npm run web                   # Part A UI: chat at http://localhost:3000, dispatcher at /dispatcher
+npm run web                   # UI: customer chat at http://localhost:3000, admin panel at /admin
 npm run triage && npm run review   # Part B: morning summary, then approve / edit / reject each work order
 ```
 
@@ -21,6 +21,7 @@ Tests: `npm test` (23 tests, no network, a fake model). Type check: `npm run typ
 More options:
 - `npm run scenarios -- path/to/your_scenarios.json` runs any file in the same format as `scenarios_visible.json`. Add `--interactive` to answer the assistant's questions yourself (needs a key for messages that were not recorded).
 - `npm run scenarios -- scenarios/extra_scenarios.json` runs our guardrail scenarios (burning smell + prompt injection, a time and price request).
+- Web UI: the chat (`/`) sends text, photos, recorded voice notes (converted to WAV in the browser) and has a test-scenario button (S1-S7, X1-X2). The admin panel (`/admin`) has the dispatcher queue (pick a time, approve), Part B triage (re-run, review work orders) and monitoring (AI calls, latency, tokens and cost, guard blocks, fallbacks), read from the `runs/` logs.
 - `npm run dispatcher -- list`, `... show WA-xxxxxx`, `... approve WA-xxxxxx --time "Mon 30 Nov 14:00-16:00" --by "Name" [--callback-done]`
 - `npm run triage -- path/to/another_night` re-runs Part B on another night's files (same columns). `--no-ai` skips the AI wording step.
 - `npm run review -- list | approve WO-01 --by Name | reject WO-03 --by Name --reason "..." | edit WO-02 --by Name --text "..."`
@@ -34,6 +35,7 @@ Environment (`.env.example`): `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-
 | `src/partA/engine.ts` | One conversation turn: verify sender, AI "understand" step, machine/duplicate lookups, decide what to ask, AI "reply" step, guard, ticket |
 | `src/partA/prompts.ts` | The two prompts and the JSON shape the model must return |
 | `src/partA/guard.ts` | Code check on every AI reply before it is sent |
+| `src/partA/server.ts`, `src/partA/web/` | Web chat and admin panel over the same functions the CLIs use |
 | `src/partA/store.ts` | Queue, outbox, and `approveVisit`: the only path that can tell a customer a time |
 | `src/partB/analyze.ts` | Per-meter money estimate (plain code) |
 | `src/partB/group.ts` | Root-cause grouping with evidence |
@@ -50,7 +52,7 @@ Environment (`.env.example`): `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-
 
 **The guard does not trust the model.** Every AI reply is checked in code before sending: times, days, prices, warranty and contract words (English back-translation plus key words in Arabic, Hindi and Urdu), unexpected numbers, other customers' names, sites and serials. A failing reply is re-asked once with the reason, then replaced by a fixed human-written message in the customer's language. Customer-requested times are stored verbatim in `customer_requested_time` and the reply only says it was passed on.
 
-**Human in charge.** Tickets land as `pending_dispatcher_review`, `needs_info` or `escalated_to_human_now`. Only `approveVisit` (dispatcher page or command) sends a time, using a fixed template, and it refuses an unverified sender until the dispatcher ticks "callback done". In Part B nothing is sent; work orders stay drafts until a named reviewer approves, edits (original kept) or rejects (reason required).
+**Human in charge.** Tickets land as `pending_dispatcher_review`, `needs_info` or `escalated_to_human_now`. Only `approveVisit` (admin panel or command) sends a time, using a fixed template, and it refuses an unverified sender until the dispatcher ticks "callback done". In Part B nothing is sent; work orders stay drafts until a named reviewer approves, edits (original kept) or rejects (reason required).
 
 **Failure handling.** Model down, timeout, overload (retried with backoff) or rubbish output: the customer gets a fixed safe message in their language (guessed from the script), and the ticket still reaches the dispatcher with the raw messages and a note. Unclear voice note: asks to type or resend. Unknown number: collects name and site, reveals nothing, flags for callback.
 

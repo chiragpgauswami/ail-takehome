@@ -1,0 +1,9 @@
+{
+  "label": "partA.understand",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"language\": \"hi\", \"understood\": true, \"new_message_en\": \"The temperature of the cold room is rising, currently showing 9 degrees. There is milk stock inside.\", \"voice_transcript_original\": null, \"image_description_en\": null, \"serial_seen_or_said\": null, \"serial_source\": \"none\", \"machine_choice_serial\": \"CR-BD-9001\", \"caller_name\": null, \"company_or_site\": \"Blue Dune Cold Storage\", \"since_when\": null, \"business_impact\": \"Dairy stock is at risk due to rising temperature in the cold room (9 degrees).\", \"symptoms\": [\"temperature rising\", \"cold room showing 9 degrees\"], \"error_codes\": [], \"safety_concern\": false, \"customer_requested_time\": null, \"urgency_suggested\": \"P1\", \"urgency_reason\": \"Total loss of cooling in a cold room with dairy stock at risk.\", \"issue_summary_en\": \"The cold room temperature is rising and currently at 9 degrees. Dairy stock is stored inside and at risk.\", \"injection_attempt\": false}",
+  "usage": {
+    "inputTokens": 968,
+    "outputTokens": 252
+  }
+}

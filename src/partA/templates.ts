@@ -5,7 +5,7 @@
 export const EMERGENCY_LINE = '+971 4 000 0000'; // fictional, from service_policy.md
 
 type Lang = 'en' | 'ar' | 'hi' | 'ur';
-type Key = 'ack' | 'safety' | 'unclear_audio' | 'desk_closed';
+type Key = 'ack' | 'safety' | 'unclear_audio' | 'desk_closed' | 'no_problem';
 
 const T: Record<Key, Record<Lang, string>> = {
   ack: {
@@ -25,6 +25,12 @@ const T: Record<Key, Record<Lang, string>> = {
     ar: 'عذراً، لم نتمكن من فهم الرسالة الصوتية. هل يمكنك كتابة المشكلة أو إرسال الرسالة الصوتية مرة أخرى؟',
     hi: 'माफ़ कीजिए, हम आपका वॉइस नोट समझ नहीं पाए। क्या आप समस्या लिखकर भेज सकते हैं, या वॉइस नोट दोबारा भेज सकते हैं?',
     ur: 'معذرت، ہم آپ کا وائس نوٹ سمجھ نہیں سکے۔ کیا آپ مسئلہ لکھ کر بھیج سکتے ہیں، یا وائس نوٹ دوبارہ بھیج سکتے ہیں؟',
+  },
+  no_problem: {
+    en: 'We can only help with service requests for your cooling or refrigeration equipment. Please tell us what is wrong with the machine (what is happening and any error code on the display), and we will log it.',
+    ar: 'يمكننا المساعدة فقط في طلبات الصيانة لأجهزة التبريد أو التكييف لديكم. يرجى إخبارنا بالمشكلة في الجهاز (ماذا يحدث وأي رمز خطأ يظهر على الشاشة)، وسنقوم بتسجيلها.',
+    hi: 'हम केवल आपके कूलिंग या रेफ्रिजरेशन उपकरण के सर्विस अनुरोधों में मदद कर सकते हैं। कृपया बताएं कि मशीन में क्या खराबी है (क्या हो रहा है और डिस्प्ले पर कोई एरर कोड), हम इसे दर्ज कर लेंगे।',
+    ur: 'ہم صرف آپ کے کولنگ یا ریفریجریشن آلات کی سروس درخواستوں میں مدد کر سکتے ہیں۔ براہ کرم بتائیں کہ مشین میں کیا خرابی ہے (کیا ہو رہا ہے اور ڈسپلے پر کوئی ایرر کوڈ)، ہم اسے درج کر لیں گے۔',
   },
   desk_closed: {
     en: 'Our dispatch desk is closed right now (Mon-Fri 08:00-17:00 Dubai time); the team will reply when it opens.',

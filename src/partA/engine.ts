@@ -49,6 +49,7 @@ export type Conversation = {
   questionRounds: number;
   asked: string[];       // each missing item is asked at most once
   safetyMessageSent: boolean;
+  deskClosedSent?: boolean; // the desk-hours note is said once per conversation, not on every message
   flags: { injection: boolean; aiFailures: number; serialNotOnRecord: string | null; serialOtherCustomer: string | null };
   ticket: Ticket | null;
 };
@@ -159,8 +160,12 @@ export async function handleMessage(conv: Conversation, msg: Incoming, deps: Eng
   let status: Ticket['status'];
   const required = missing.filter((m) => !m.startsWith('how this affects'));
   const stillAsking = toAsk.length > 0 && conv.questionRounds < MAX_QUESTION_ROUNDS;
+  // Nothing service-related yet (no symptom described). Never tell the customer "logged" or hand the dispatcher an
+  // empty ticket as ready; an off-topic or prompt-injection message gets a fixed redirect instead of normal questions.
+  const noProblem = !safety && (!f || (f.symptoms.length === 0 && f.error_codes.length === 0));
+  const offTopic = noProblem && !aiDown && !unclearAudio && (!!u?.injection_attempt || !stillAsking);
   if (safety) status = 'escalated_to_human_now';
-  else if (aiDown || unclearAudio || (required.length > 0 && stillAsking)) status = 'needs_info';
+  else if (aiDown || unclearAudio || noProblem || (required.length > 0 && stillAsking)) status = 'needs_info';
   else status = 'pending_dispatcher_review';
 
   // ---- reply brief (code decides WHAT to say; AI only phrases it) ----
@@ -171,6 +176,7 @@ export async function handleMessage(conv: Conversation, msg: Incoming, deps: Eng
   else if (safety && !conv.safetyMessageSent) intent = 'safety';
   else if (safety) intent = 'logged_escalated';
   else if (unclearAudio) intent = 'unclear_audio';
+  else if (offTopic) intent = 'no_problem';
   else if (stillAsking) {
     intent = 'ask';
     questions = toAsk.slice(0, 2);
@@ -183,7 +189,10 @@ export async function handleMessage(conv: Conversation, msg: Incoming, deps: Eng
   conv.asked.push(...questions);
   if (intent === 'safety') conv.safetyMessageSent = true;
   // desk hours are a fixed sentence appended by code (it contains hours, which the guard would block from the AI)
-  if (!deskOpen(now) && !safety && intent !== 'ask' && intent !== 'unclear_audio') replies.push(template('desk_closed', lang));
+  if (!deskOpen(now) && !safety && !conv.deskClosedSent && ['logged', 'logged_unverified', 'duplicate', 'ai_down'].includes(intent)) {
+    replies.push(template('desk_closed', lang));
+    conv.deskClosedSent = true;
+  }
   for (const r of replies) conv.transcript.push({ from: 'assistant', text: r });
 
   // ---- ticket (code builds it; schema-validated) ----
@@ -290,12 +299,14 @@ async function writeReply(
   const fallback = () =>
     template(intent === 'safety' ? 'safety' : intent === 'unclear_audio' ? 'unclear_audio' : 'ack', lang);
   if (intent === 'ai_down') { log('reply_fallback', { reason: 'AI unavailable or invalid output' }); return fallback(); }
+  // nothing to phrase when we could not hear them: the human-written text is safer than a model reply (flash-lite once garbled it)
+  if (intent === 'unclear_audio') return fallback();
+  if (intent === 'no_problem') return template('no_problem', lang); // fixed text: nothing an injection can steer
 
   const say: Record<string, string> = {
     ask: 'Thank them briefly and ask the questions below.',
     safety: `Tell them, for their safety: only if it is safe to do so, switch the equipment off at the isolator, keep people away, and call the emergency line ${EMERGENCY_LINE}. Say it has been passed to the team as an emergency. Nothing else.`,
     logged_escalated: 'Say their update has been added and the team is handling it as an emergency.',
-    unclear_audio: 'Say the voice note could not be understood and ask them to type the problem or send the voice note again.',
     duplicate: `Say this machine already has an open request (${dupId}), their message has been added to it, and the service team will update them.`,
     logged: 'Say the request has been logged and the service team will contact them to confirm the details.',
     logged_unverified: 'Say the request has been logged and, because this number is not on our records, the team will call back to confirm the details before anything is arranged.',
