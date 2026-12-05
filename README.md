@@ -103,7 +103,7 @@ Register a WhatsApp Business number on the Meta Cloud API. Point its webhook at 
 Needs Node 22.18 or newer (it runs `.ts` files directly, no build step) and git. One runtime dependency (`ajv`).
 
 ```bash
-git clone https://github.com/chiragpgauswami/ail-takehome.git
+git clone <repo-url> ail-takehome
 cd ail-takehome
 npm install
 cp .env.example .env     # optional: add GEMINI_API_KEY for live AI; leave empty for replay mode
