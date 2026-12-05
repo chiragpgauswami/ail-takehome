@@ -88,7 +88,8 @@ const SAMPLE_MIME: Record<string, string> = { '.ogg': 'audio/ogg', '.png': 'imag
 async function body(req: IncomingMessage): Promise<any> {
   const chunks: Buffer[] = [];
   for await (const c of req) chunks.push(c as Buffer);
-  return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
+  try { return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}; }
+  catch { throw Object.assign(new Error('request body is not valid JSON'), { status: 400 }); }
 }
 const json = (res: ServerResponse, code: number, v: unknown) => {
   res.writeHead(code, { 'content-type': 'application/json' });
@@ -164,6 +165,6 @@ createServer(async (req, res) => {
     json(res, 404, { error: 'not found' });
   } catch (e) {
     console.error(e);
-    json(res, 500, { error: String(e) });
+    json(res, (e as { status?: number }).status ?? 500, { error: (e as Error).message });
   }
 }).listen(PORT, () => console.log(`LLM mode: ${llmMode()}\nCustomer chat:  http://localhost:${PORT}/\nAdmin:          http://localhost:${PORT}/admin`));
